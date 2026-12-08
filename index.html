@@ -657,7 +657,7 @@ async function saveQuoteImage(asPdf=false){
 }
 function wrapCanvasText(ctx,text,x,y,maxWidth,lineHeight){const words=String(text||"").split(/\s+/);let line="";for(const word of words){const test=line?line+" "+word:word;if(ctx.measureText(test).width>maxWidth&&line){ctx.fillText(line,x,y);line=word;y+=lineHeight}else line=test}if(line)ctx.fillText(line,x,y)}
 
-function newQuote(){if(!confirm("Start a new quote? Your saved quotes and inventory will stay safe."))return;if(hasQuoteContent()){if(confirm("Save this quote as a DRAFT before starting a new one?"))saveCurrentQuote("DRAFT")}resetQuoteForm();window.scrollTo({top:0,behavior:"smooth"})}
+function newQuote(){if(!confirm("Start a new quote? Your saved quotes and inventory will stay safe."))return;if(hasQuoteContent()){if(confirm("Save this quote as a DRAFT before starting a new one?"))saveCurrentQuote("DRAFT")}hideMainPanels();resetQuoteForm();window.scrollTo({top:0,behavior:"smooth"})}
 ["delivery","discount","deposit","customer","phone","email","installDate","address","notes"].forEach(id=>document.getElementById(id).addEventListener("input",calc));
 // Keep quantity fields blank by default and calculate immediately as the user types.
 document.addEventListener("input",function(e){
